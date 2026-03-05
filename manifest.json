@@ -1,0 +1,67 @@
+{
+  "figures": [
+    { "name": "teaser_01.png", "path": "figures/teaser_01.png" },
+    { "name": "motivation_v2_01.png", "path": "figures/motivation_v2_01.png" },
+    { "name": "framework_v3_01.png", "path": "figures/framework_v3_01.png" },
+    { "name": "qualitative_memory_01.png", "path": "figures/qualitative_memory_01.png" },
+    { "name": "qualitative_SOTA_01.png", "path": "figures/qualitative_SOTA_01.png" },
+    { "name": "more_cases_01.png", "path": "figures/more_cases_01.png" },
+    { "name": "ablation_01.png", "path": "figures/ablation_01.png" }
+  ],
+  "videos": {
+    "consistent_video_cases": [
+      {
+        "name": "A man drinks water with his cup.mp4",
+        "path": "Video-Demo/consistent_video_cases/A man drinks water with his cup.mp4"
+      },
+      {
+        "name": "A man is drinking water while speaking.mp4",
+        "path": "Video-Demo/consistent_video_cases/A man is drinking water while speaking.mp4"
+      },
+      {
+        "name": "A singer performing in the stage.mp4",
+        "path": "Video-Demo/consistent_video_cases/A singer performing in the stage.mp4"
+      },
+      {
+        "name": "A woman is recording her podcast.mp4",
+        "path": "Video-Demo/consistent_video_cases/A woman is recording her podcast.mp4"
+      },
+      {
+        "name": "Circling singers.mp4",
+        "path": "Video-Demo/consistent_video_cases/Circling singers.mp4"
+      },
+      {
+        "name": "The man is comforting the woman, korean opera style.mp4",
+        "path": "Video-Demo/consistent_video_cases/The man is comforting the woman, korean opera style.mp4"
+      },
+      {
+        "name": "Woman and man are in conversations.mp4",
+        "path": "Video-Demo/consistent_video_cases/Woman and man are in conversations.mp4"
+      },
+      {
+        "name": "Woman and man are speaking to each other.mp4",
+        "path": "Video-Demo/consistent_video_cases/Woman and man are speaking to each other.mp4"
+      }
+    ],
+    "general_long_vIdeos": [
+      {
+        "name": "10_Two astronomers and a telescope_.mp4",
+        "path": "Video-Demo/general_long_vIdeos/10_Two astronomers and a telescope_.mp4"
+      },
+      { "name": "1_A wizard with a dragon_.mp4", "path": "Video-Demo/general_long_vIdeos/1_A wizard with a dragon_.mp4" },
+      { "name": "2_A lone astronaut_.mp4", "path": "Video-Demo/general_long_vIdeos/2_A lone astronaut_.mp4" },
+      { "name": "3_A female chief and her mentor_.mp4", "path": "Video-Demo/general_long_vIdeos/3_A female chief and her mentor_.mp4" },
+      { "name": "4_A determin_.mp4", "path": "Video-Demo/general_long_vIdeos/4_A determin_.mp4" },
+      { "name": "4_A tourist and a performer_.mp4", "path": "Video-Demo/general_long_vIdeos/4_A tourist and a performer_.mp4" },
+      { "name": "5_A baker with a girl.mp4", "path": "Video-Demo/general_long_vIdeos/5_A baker with a girl.mp4" },
+      { "name": "6_A street BBQ_.mp4", "path": "Video-Demo/general_long_vIdeos/6_A street BBQ_.mp4" },
+      { "name": "7_A fisherman and seal.mp4", "path": "Video-Demo/general_long_vIdeos/7_A fisherman and seal.mp4" },
+      { "name": "7_Father and son winemakers.mp4", "path": "Video-Demo/general_long_vIdeos/7_Father and son winemakers.mp4" },
+      { "name": "8_A florist and her customer_.mp4", "path": "Video-Demo/general_long_vIdeos/8_A florist and her customer_.mp4" },
+      { "name": "8_A musician and ballet dancer_.mp4", "path": "Video-Demo/general_long_vIdeos/8_A musician and ballet dancer_.mp4" },
+      { "name": "8_Camper and deer.mp4", "path": "Video-Demo/general_long_vIdeos/8_Camper and deer.mp4" },
+      { "name": "9_A glass of wine next to a sleeping dog_.mp4", "path": "Video-Demo/general_long_vIdeos/9_A glass of wine next to a sleeping dog_.mp4" },
+      { "name": "9_Two beekeeper boys_.mp4", "path": "Video-Demo/general_long_vIdeos/9_Two beekeeper boys_.mp4" }
+    ]
+  }
+}

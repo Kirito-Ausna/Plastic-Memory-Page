@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlasticMem — Anonymous Project Page</title>
+    <meta name="description" content="Anonymous project page for PlasticMem. Figures and video demos included." />
+    <meta name="color-scheme" content="dark" />
+    <link rel="stylesheet" href="./styles.css?v=20260304" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-band">
+            <button class="hero-flip" type="button" aria-label="Flip title card" aria-pressed="false">
+              <span class="hero-flip-inner">
+                <span class="hero-flip-face hero-flip-front">
+                  <span class="hero-project">Plastic Memory</span>
+                  <span class="hero-title">Adding Temporal Reasoning to Diffusions for Consistent Long Video Generation</span>
+                  <span class="hero-meta">
+                    <span class="hero-authors">Anonymous Authors</span>
+                    <span class="hero-affil">Anonymous Institution</span>
+                  </span>
+                </span>
+                <span class="hero-flip-face hero-flip-back" aria-hidden="true">
+                  <img src="./figures/plastic_memory_cn.jpg" alt="" loading="eager" />
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="abstract" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Abstract</h2>
+          </div>
+          <div id="abstractText" class="prose" aria-live="polite"></div>
+          <div id="fig-abstract" class="inline-figure" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="key-points" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Contributions</h2>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>
+                We study consistent long video generation in general TI2V settings using only short video data, and introduce benchmarks to
+                evaluate long-term consistency.
+              </li>
+              <li>
+                We propose the TRR framework that decouples long video generation into reasoning about what to generate and independent,
+                progressive rendering of dynamics, enabling generalization from short to long videos.
+              </li>
+              <li>
+                We introduce PlasticMem, a data-efficient TRR method that achieves stable rollout and visual memory with in-context unified
+                training on short video data only.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="introduction" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Introduction</h2>
+          </div>
+          <div class="prose">
+            <p>
+              Video generation has drawn increasing attention as a way to democratize high-quality video creation (Zhang et al., 2025a;
+              HaCohen et al., 2024), allowing creators to focus on expression rather than production overhead. Despite recent progress in
+              text- or image-conditioned generation (TI2V) (Wan et al., 2025; Gao et al., 2025), current methods are largely limited to short
+              video clips, which remain insufficient for visual storytelling (Chen et al., 2025a; Yu et al., 2025b).
+            </p>
+            <p>
+              Scaling from short to long videos is mainly constrained by long-term consistency: maintaining stable under long-term simulation
+              with large visual changes (i.e., Stable Rollout) and preserving recurring elements across distant temporal segments (i.e., Visual
+              Memory). Crucially, these challenges are intertwined, as repeated recall of past content during long-horizon generation induces
+              error accumulation, leading to gradual drift, which substantially complicates consistent long video generation.
+            </p>
+            <p>
+              Instead of relying on suboptimal synthetic data, we explore a new generation paradigm that better exploits existing short-video
+              data for consistent long video generation. Inspired by reasoning paradigms in texts (Hurst et al., 2024), where complex tasks are
+              solved via planning and decomposition, we propose Temporal Reasoning-based Rendering (TRR). TRR decouples video generation as
+              visual content reasoning and independent rendering steps, and thus learns each from abundant short video data, enabling stable
+              rollout and visual memory with improved data efficiency of existing short video data.
+            </p>
+            <p>
+              Accordingly, we propose PlasticMem, a TRR implementation that first generates latent reasoning frames to plan what to generate
+              from the script (text-to-reasoning), and the progressively renders conditional independent short videos in sliding winodw
+              conditioned on the script and reasoning frames (reasoning-for-rendering).
+            </p>
+          </div>
+          <div id="fig-introduction" class="inline-figure" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="method" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Method</h2>
+          </div>
+          <div class="prose">
+            <p>
+              Existing paradigms for long video generation are largely centered on modeling history for complete long video contexts. These
+              paradigms, which generate the future by conditioning on an unbounded past, inherently rely on large-scale long-video data with
+              similarly unbounded histories to achieve training–inference consistency and strong performance. However, such long-video data are
+              scarce and often lie in the long tail of the data distribution.
+            </p>
+            <p>
+              Beyond seeking additional sources of long-video data (e.g., synthetic videos), we explore a fundamentally different generative
+              modeling paradigm that instead fully leverages the existing abundant short-video data.
+            </p>
+            <p>
+              We explicitly decouple reasoning from rendering by shifting the generation target from rendered videos to intermediate,
+              rendering-agnostic reasoning frames, which compactly describe the underlying world via sparse snapshots of stages and actors.
+            </p>
+          </div>
+          <div id="fig-method" class="inline-figure" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="experiments" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Experiments</h2>
+          </div>
+          <div class="prose">
+            <p>
+              In this section, we conduct both qualitative and quantitative experiments for consistent long video generation, including
+              visual memory evaluation and comparsion with the state-of-the-art (SOTA) methods. We compare our method against baselines from
+              both stable rollout approaches and visual memory methods with context selection or compression.
+            </p>
+            <p>
+              We construct the consistent long video benchmark based on the switch-prompt dataset from LongLive (Yang et al., 2025a). These
+              prompts are further modified and expanded using LLMs to include larger-scale motions and camera movements, requiring visual
+              recall of previously generated elements for more effective evaluation of visual memory.
+            </p>
+            <p>
+              We compare PlasticMem with representative long video generation methods, including stable rollout approaches such as
+              Self-Forcing (Huang et al., 2025a), Rolling-Forcing (Liu et al., 2025), and LongLive (Yang et al., 2025a). We also include
+              FramePack (Zhang et al., 2025a) and MemFlow (Ji et al., 2025), and compare against our base model, StreamDiT (Kodaira et al.,
+              2025).
+            </p>
+          </div>
+
+          <div class="prose">
+            <h3>Performance Comparsion of visual Memory</h3>
+            <p>
+              Visual memory is critical for consistent long video generation, requiring models to accurately recall previously generated
+              content. We evaluate memory by prompting large-scale back-and-forth motions involving both camera and subject movements, which
+              stress prompt following and motion generation of the base video foundation model.
+            </p>
+            <p>
+              To enable a direct comparison, we implement PlasticMem and two long-context baselines on the same StreamDiT backbone, trained
+              with identical data and settings.
+            </p>
+            <p>
+              As shown in Fig. 4, PlasticMem consistently recalls past content and maintains stable long-term rendering, whereas the
+              baselines fail to fully reproduce the correct visual elements.
+            </p>
+          </div>
+          <div id="fig-results-memory" class="inline-figure" aria-live="polite"></div>
+
+          <div class="prose">
+            <h3>Consistent Long Video Generation</h3>
+            <p>
+              To evaluate consistent long video generation, we perform a system-level comparison against multiple state-of-the-art methods
+              using both qualitative and quantitative experiments. Qualitatively, we assess whether models can retain newly introduced
+              interactive elements.
+            </p>
+            <p>
+              The results (Fig. 5) show that PlasticMem accurately remembers newly introduced elements, whereas other methods exhibit varying
+              degrees of distortion.
+            </p>
+          </div>
+          <div id="fig-results-sota" class="inline-figure" aria-live="polite"></div>
+
+          <div class="prose">
+            <h3>Ablation Study and More Results</h3>
+            <div id="fig-results-ablation" class="inline-figure" aria-live="polite"></div>
+            <p></p>
+            <p>
+              To illustrate the effect of TRR and PlasticRoPE in PlasticMem, we compare it with the base StreamDiT model and a version without PlasticRoPE using the standard 3D RoPE, where frames are indexed sequentially from 0. The results show that removing TRR significantly reduces the model's memory ability, while removing PlasticRoPE (Fig. 6) makes the model overly reliant on nearby
+              local context frames, leading to drift, although it can sometimes be corrected in subsequent generation, indicating the conditional independence of short video segments. We also
+              provide additional videos in diverse styles to demonstrate the generality of our method.
+            </p>
+            <p>
+              The results show that removing TRR significantly reduces the model’s memory ability, while removing PlasticRoPE makes the model
+              overly reliant on nearby local context frames, leading to drift.
+            </p>
+          </div>
+          <div id="fig-results-more" class="inline-figure" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="videos" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Video Demos</h2>
+          </div>
+          <div class="prose">
+            Representative results across consistent video cases and general long video generation. Each preview is a compact thumbnail; click
+            to open the original-sized media for inspection or playback.
+          </div>
+          <div class="subsection">
+            <h3>Consistent Video Cases</h3>
+          </div>
+        </div>
+
+        <div class="video-wall" aria-label="Consistent Video Cases">
+          <div id="videosConsistent" class="media-grid media-grid-video" aria-live="polite"></div>
+        </div>
+
+        <div class="container">
+          <div class="subsection">
+            <h3>General Long Videos</h3>
+          </div>
+        </div>
+
+        <div class="video-wall" aria-label="General Long Videos">
+          <div id="videosLong" class="media-grid media-grid-video" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="conclusion" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Conclusion</h2>
+            <p class="muted">Summary of contributions.</p>
+          </div>
+          <div class="prose">
+            <p>
+              We propose Temporal Reasoning-based Rendering for consistent long video generation, decomposing the task into reasoning about
+              the underlying visual world and a sequence of independent short-video rendering steps.
+            </p>
+            <p>
+              PlasticMem strengthens temporal reasoning in video foundation models and enables unified in-context training of reasoning and
+              rendering with PlasticRoPE. Future work includes richer storyboard representations and tighter coupling between planning and
+              rendering for more complex narratives.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="edge-banner" aria-hidden="true">
+      <img src="./figures/plastic_memory_en.jpg" alt="Plastic Memory (EN)" loading="lazy" />
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-row">
+          <div>
+            <div class="footer-title">Anonymous Submission</div>
+            <div class="muted">This page is provided for academic review and demonstration.</div>
+          </div>
+          <a class="muted" href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="lightbox-backdrop"></div>
+      <div class="lightbox-panel">
+        <button id="lightboxClose" class="lightbox-close" type="button">Close</button>
+        <div id="lightboxBody" class="lightbox-body"></div>
+      </div>
+    </div>
+    <script src="./app.js?v=20260304" defer></script>
+  </body>
+</html>
